@@ -11,22 +11,21 @@ def get_conn(db_path: Path = DB_PATH) -> sqlite3.Connection:
     conn.execute("PRAGMA foreign_keys = ON;")
     conn.executescript(
             """
-            CREATE TABLE IF NOT EXISTS jobs (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL UNIQUE,
-                type TEXT NOT NULL DEFAULT "TA",
-                paid INTEGER NOT NULL DEFAULT 0,
-                created_at TEXT NOT NULL
-            );
-            """
-            )
-    conn.executescript(
-            """
-            ALTER TABLE jobs ADD COLUMN IF NOT EXISTS (
-            employer TEXT NOT NULL DEFAULT "Institute"
-            );
-            """
-        )
+CREATE TABLE IF NOT EXISTS "jobs" (
+	"id"	INTEGER,
+	"name"	TEXT NOT NULL UNIQUE,
+	"type"	TEXT NOT NULL DEFAULT TA,
+	"status"	TEXT NOT NULL DEFAULT 'Work done',
+	"paid"	INTEGER NOT NULL DEFAULT 0,
+	"created_at"	TEXT NOT NULL,
+	"job_date"	TEXT NOT NULL DEFAULT "28-08-2004",
+	"hours"	NUMERIC,
+	"description"	TEXT,
+	"employer"	TEXT NOT NULL DEFAULT 'Institute',
+	PRIMARY KEY("id" AUTOINCREMENT)
+);
+"""
+)
     return conn
 
 def find_jobs_by_payment_status(conn: sqlite3.Connection, target: str = "0") -> list[sqlite3.Row] | None:
