@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hujob-tracker"
+version = "0.1.0"
+description = "Terminal tracker for hu jobs"
+requires-python = ">=3.10"
+dependencies = [
+    "rich >= 13.0",
+]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+hujob = "hujob.cli:main"
