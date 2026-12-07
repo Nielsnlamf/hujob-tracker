@@ -119,7 +119,7 @@ def cmd_log(args: argparse.Namespace) -> bool:
         print(date_arg)
     else:
         try:
-            date_arg = datetime.strptime(date_arg, date_format)
+            date_arg = datetime.strptime(date_arg, date_format).date()
         except Exception as e:
             print("Unfortunately, that dateformat is incompatible. Please use format '%Y-%m-%d' (2004-08-28)")
             return False
