@@ -13,15 +13,15 @@ def get_conn(db_path: Path = DB_PATH) -> sqlite3.Connection:
             """
 CREATE TABLE IF NOT EXISTS "jobs" (
 	"id"	INTEGER,
-	"name"	TEXT NOT NULL UNIQUE,
 	"type"	TEXT NOT NULL DEFAULT TA,
 	"status"	TEXT NOT NULL DEFAULT 'Work done',
 	"paid"	INTEGER NOT NULL DEFAULT 0,
-	"created_at"	TEXT NOT NULL,
-	"job_date"	TEXT NOT NULL DEFAULT "28-08-2004",
+	"created_at"	TEXT NOT NULL default current_date,
+	"job_date"	TEXT NOT NULL DEFAULT current_date,
 	"hours"	NUMERIC,
 	"description"	TEXT,
 	"employer"	TEXT NOT NULL DEFAULT 'Institute',
+	"salary"	NUMERIC DEFAULT 69,
 	PRIMARY KEY("id" AUTOINCREMENT)
 );
 """
