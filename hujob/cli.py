@@ -87,11 +87,15 @@ def cmd_remove(args: argparse.Namespace) -> bool:
     if not id_arg:
         cmd_status(argparse.Namespace)
         id_arg = input("What ID do you want to remove? ")
+    with get_conn() as conn:
         try:
-            id_arg = int(id_arg)
-        except ValueError:
-            print("That ID could not be found, please run the command again.")
-        return False
+            conn.execute(
+                    "DELETE FROM jobs WHERE id == ?", id_arg)
+            print("Succesfully deleted job")
+            return True
+        except Exception as e:
+            print(e)
+            return False
 
 def cmd_log(args: argparse.Namespace) -> bool:
     """
